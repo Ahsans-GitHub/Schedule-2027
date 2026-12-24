@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Amanah — a letter for 2027",
+      "hasCanvas": false,
+      "bodyTextLen": 184,
+      "bodyTextHash": "5199b1c1c2af08842022ba8637f9002de4c5ad52057d294746a460b191bb8fad",
+      "bodyTextPrefix": "A PRIVATE LETTER 2027 Plan for Myself Discipline · Focus · Consi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Amanah — a letter for 2027",
+      "hasCanvas": false,
+      "bodyTextLen": 184,
+      "bodyTextHash": "5199b1c1c2af08842022ba8637f9002de4c5ad52057d294746a460b191bb8fad",
+      "bodyTextPrefix": "A PRIVATE LETTER 2027 Plan for Myself Discipline · Focus · Consi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
