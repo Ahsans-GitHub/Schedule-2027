@@ -34,8 +34,8 @@ function Intention() {
       <p className="kicker text-mute">The year</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">This year does not slip</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        He is locking the schedule now. Past years already slipped, and he is asking you to help him
-        keep this one.
+        He is locking into a strict, consistency-based schedule. Past years already slipped; building
+        real discipline takes months, and breaking the routine costs weeks of grinding to recover.
       </p>
       <Words>
         <Para>{P.dear}</Para>
@@ -51,8 +51,8 @@ function Quiet() {
       <p className="kicker text-mute">The room</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">The spare room</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        Two bedrooms. He has already tried the other spots. The spare room is the only quiet that can
-        hold studies, hackathons, and the work of this phase.
+        Two bedrooms. He has already tried other spots. The spare room is the only quiet place that
+        can hold deep focus for studies, hackathons, competition, and the work of this phase.
       </p>
       <Words>
         <Para>{P.room}</Para>
@@ -89,8 +89,8 @@ function Hours() {
       <p className="kicker text-mute">The hours</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">Quiet after Maghrib</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        Drag across the day. After Maghrib the night stays closed — no late noise, and no overnight
-        stays.
+        Drag across the day. To protect Fajr and sleep, the night stays closed after Maghrib — no
+        late-night noise, and no overnight stays. Visits belong strictly between Fajr and Maghrib.
       </p>
       <div className="relative mt-6 touch-none py-3" data-noswipe onPointerDown={onPointerDown} onPointerMove={(event) => {
           if (event.currentTarget.hasPointerCapture(event.pointerId)) setFromClientX(event.clientX);
@@ -150,8 +150,9 @@ function Parents() {
       <p className="kicker text-mute">The reason</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">A make-or-break year</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        The AI window, and the chance to stand up for your parents, both sit inside these years. He
-        does not know how large the result will be. He knows he has to give it his best.
+        The AI era is a once-in-a-lifetime window. Like any brother with gratitude, he wants to care
+        for your parents. These years are the ledger that opens the path — and this is a make-or-break
+        year.
       </p>
       <Words>
         <Para>{P.era}</Para>
@@ -176,7 +177,8 @@ function Chain() {
       <p className="kicker text-mute">The cost</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">How a life is built</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        Getting the focus back takes weeks of grinding. One missed Fajr does not stay in the morning.
+        Building real discipline takes months. Breaking the routine means losing momentum that takes
+        weeks to recover. One missed Fajr does not stay in the morning.
       </p>
       <ol className="mt-8 space-y-0">
         {LINKS.map((link, index) => {
@@ -255,8 +257,9 @@ function Trust({
       <p className="kicker text-mute">Your answer</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">Step up with him</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        He is not trying to hurt your future. He is trying to build his, and to take responsibility
-        for your parents. A mark here stays on this device. Nothing is sent.
+        He has no intention of hurting you or your future — he is simply trying to build his.
+        Accepting and backing this schedule is true support for a brother stepping up. A mark here
+        stays on this device. Nothing is sent.
       </p>
       <Words>
         <Para>{P.support}</Para>
