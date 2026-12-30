@@ -17,7 +17,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "A private letter to my sisters. Discipline, focus, and consistency — held in trust for 2027.",
+          "2027 Plan for Myself. Discipline, focus, and consistency.",
       },
       { name: "theme-color", content: "#0e1c33" },
     ],

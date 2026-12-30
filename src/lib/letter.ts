@@ -12,37 +12,20 @@ export type ChapterId = (typeof CHAPTERS)[number]["id"];
 
 export const P = {
   dear: "Dear Sisters,",
-  begin:
-    "I wanted to share that I am starting a strict, consistency-based schedule in 2027. Building this discipline takes months of steady effort. Breaking the routine means losing momentum — and getting that focus and energy back takes weeks of grinding. My main goal for 2027 is to sincerely work on myself and stay consistent. I have already begun, carrying day-one momentum forward.",
-  process:
-    "To process things deeply and succeed in my studies and project work, I need a quiet environment away from noise and distraction. Because our home only has two bedrooms, I have tried adjusting in different spots. The sisters' room is the only quiet space that truly works for this focus.",
-  encourage:
-    "I am asking for your encouragement and support to keep this momentum going. Like any brother who wants to care for his parents and give them the support they deserve, I believe I can build something meaningful — and setting big goals to benefit others is a Sunnah. Reaching this requires dedicated effort in my 20s to build a strong foundation for both this life and the hereafter. I do not know exactly how big the results will be, but I want to push myself and give it my best shot.",
-  space:
-    "Just as everyone needs their own personal space, I need a dedicated spot for my growth. Setting up a temporary workspace on the roof or in common areas is not practical for the rest of the household.",
-  fajr: "To help me protect my Fajr and get quality sleep so my routine does not break, I kindly request that visits and meetups happen during the daytime (between Fajr and Maghrib) rather than late at night.",
+  update:
+    "I wanted to share an important update with you regarding my plans for 2027. I am locking into a strict, consistency-based schedule for 2027. Building real discipline takes months of steady effort, and breaking the routine means losing momentum that takes weeks to recover — getting back that energy and focus takes weeks of grinding. I cannot afford to let 2027 slip away the way past years have. I am treating my routine with complete seriousness: work on myself, stay consistent, and carry day-one momentum forward.",
+  era: "We are living in the AI era, which is a once-in-a-lifetime window of opportunity. Like any brother with gratitude, I want to care for our parents and give them the support they deserve. Reaching this requires dedicated, uninterrupted effort in my 20s to establish a strong foundation for both this life and the hereafter. I do not know exactly how big the results will be, but I want to push myself and give it my best shot.",
+  room: "Because our home only has two bedrooms, I have already tried adjusting in different spots, and the spare room is the only quiet place that makes this level of focus possible. To process things deeply and succeed in my studies and project work — hackathons, competition, and progress — I need a quiet, distraction-free environment. Having this dedicated quiet space is essential for me to progress without compromising my studies and future. I need a dedicated spot for my growth. I need to give this phase my absolute best shot. Moving my setup to the roof or common areas is not practical for the rest of the household. I am trying to step up, take responsibility, and build my future.",
+  hours:
+    "To protect my Fajr, get quality sleep, and keep my daily momentum intact, I need complete quiet after Maghrib, with no late-night noise or disruptions. Going forward, all visits and family meetups need to happen strictly during the daytime — between Fajr and Maghrib — rather than late at night or overnight. You can also speak to our parents about my routine, as they are aware of how seriously I am taking this phase. Please know I have only good intentions and truly appreciate your cooperation. These years are the ledger that opens the path. This is a make-or-break year for my future, and I am treating my schedule with complete seriousness.",
+  support:
+    "I sincerely have no intention of hurting you or negatively impacting your future — I am simply trying to build mine. Accepting and backing this schedule shows true support for a brother stepping up to take responsibility for our parents and his future, rather than reacting out of old habits. Your grace and cooperation, as I push through this demanding phase, are the best support you can give me right now. That would be deeply appreciated, and would let me stay fully committed to my work, sleep, and Fajr routine.",
   bless:
-    "May Allah bless you and your families with more happiness, success, and ease. I apologize for the inconvenience over this coming year. While family moments are precious, this phase requires quiet focus and hard work without causing trouble for anyone. Please know I have only good intentions and truly appreciate your cooperation. Your support directly helps me work toward settling our parents comfortably. These years are the ledger that opens the path — it is do or die.",
-  between:
-    "Please keep this request between us, as I leave it to you to manage plans smoothly with both sides of the family. If adjusting proves too difficult over time, I will understand, though it may delay my timeline for getting our parents settled.",
-  ease:
-    "May Allah ease all our affairs, bless my sisters and their husbands with what is best, and help us spread good deeds in the best way. At this stage in my life, I need to stand on my own feet and secure my future. Having this quiet space will let me progress without risking my schedule.",
-  issues:
-    "If you see any issues or have thoughts on how we can make this work, please let me know.",
+    "May Allah bless you, your husbands, and your families with happiness, success, and barakah, ease all our affairs with what is best, and help us spread good deeds in the best way this coming year. I apologize for the inconvenience over this coming year, as I know this requires an adjustment, but after hardship comes ease. While family moments are precious, this phase requires quiet focus and hard work without causing trouble for anyone. At this stage in my life, I need to stand on my own feet and secure my future. Having this quiet space, with consistency, is essential for me to progress without risking my schedule.",
+  issues: "If you see any issues or have thoughts on how we can make this work, please let me know.",
 } as const;
 
-export const LETTER_PARAS = [
-  P.dear,
-  P.begin,
-  P.process,
-  P.encourage,
-  P.space,
-  P.fajr,
-  P.bless,
-  P.between,
-  P.ease,
-  P.issues,
-] as const;
+export const LETTER_PARAS = [P.dear, P.update, P.era, P.room, P.hours, P.support, P.bless, P.issues] as const;
 
 export const CHAIN = [
   "Years build a life.",
@@ -67,7 +50,7 @@ export const RESPONSES = [
     id: "quiet",
     seal: "Quiet",
     title: "I will guard the quiet",
-    detail: "The room, and visits only from Fajr to Maghrib.",
+    detail: "The spare room, and visits only between Fajr and Maghrib.",
   },
   {
     id: "talk",
@@ -84,37 +67,37 @@ export const CANNED = [
     id: "room",
     ask: "Why this room?",
     answer:
-      "The home has two bedrooms. He says he has already tried other spots, and that the sisters' room is the only place quiet enough for deep study and project work. A setup on the roof or in the common areas would not be practical for the rest of the household. He is asking for a dedicated spot — the kind of personal space he says everyone needs.",
+      "The home has two bedrooms. He has already tried other spots, and the spare room is the only quiet place that makes this focus possible — for studies, hackathons, competition, and the work in front of him. A setup on the roof or in the common areas would not be practical for the rest of the household. He is asking for that room so he can give this phase his best shot.",
   },
   {
     id: "hours",
     ask: "Why not at night?",
     answer:
-      "He is protecting Fajr and his sleep, because a broken night breaks the next day. He asks that visits and meetups happen in the daytime, between Fajr and Maghrib, rather than late at night. In the letter, no Fajr means a lost day, and one broken day means a lost week. Getting that focus back takes weeks of grinding.",
+      "After Maghrib he needs complete quiet: no late-night noise, and no overnight stays. Visits and family meetups are for the daytime, strictly between Fajr and Maghrib. A broken night breaks sleep, and a broken sleep breaks Fajr. In the letter, no Fajr means a lost day, and one broken day means a lost week. You can also speak with your parents — he says they already know how seriously he is taking this.",
   },
   {
     id: "parents",
     ask: "How does this help our parents?",
     answer:
-      "He wants to stand on his own feet and settle your parents comfortably. He calls these years the ledger that opens that path, and he ties the aim to a Sunnah: big goals that benefit other people. Your cooperation, he writes, directly helps that. He also says he does not know how large the result will be — only that he wants to give his best.",
+      "He wants to use this once-in-a-lifetime AI window, in his twenties, to stand on his own feet and give your parents the support they deserve. He calls these years the ledger that opens that path, and this year a make-or-break year. Backing the schedule, he writes, is support for a brother taking that responsibility — not a reaction from old habit.",
   },
   {
     id: "hard",
     ask: "What if this is too much?",
     answer:
-      "He already wrote the way out. If adjusting proves too difficult over time, he will understand, though it may delay the timeline for your parents. He asks you to tell him if you see a problem, or if you know a way to make it work. This is a request. You are not being locked in.",
+      "He says he has no intention of hurting you or your future. He is trying to build his. He also asks you to tell him if you see an issue, or if you have a thought on how to make it work. The apology is already in the letter: this year asks for an adjustment, and after hardship comes ease.",
   },
   {
     id: "long",
     ask: "Is this forever?",
     answer:
-      "The letter is about 2027, and about laying a foundation in his twenties. He apologizes for the inconvenience over this coming year. He does not say the arrangement can never be revisited. If you need a boundary, or a time to look at it again, he asked you to say so.",
+      "The letter is about 2027 — a make-or-break year, and the foundation he wants to lay in his twenties. He apologizes for the inconvenience over this coming year. He does not set an endless rule. If something will not work, he asked you to say so.",
   },
   {
     id: "trust",
     ask: "Why should we trust this?",
     answer:
-      "He does not hide the cost. He apologizes, says family moments are precious, and tells you plainly that if this becomes too hard he will understand. He has already begun. And he asks that the request stay between you. Trust here is not a demand. It is something you can hear, question, or answer in your own time.",
+      "He does not hide the cost. He apologizes, says family moments are precious, and says plainly that he is not trying to harm your future. He has already started treating the routine with complete seriousness. Your parents, he writes, already know. Trust here is backing a brother who is stepping up — and you can still tell him if something needs to change.",
   },
 ] as const;
 
@@ -132,13 +115,13 @@ export function hourReading(pos: number): { name: string; night: boolean; line: 
   else name = "Late night";
 
   let line = night
-    ? "This hour is asked to stay quiet. Sleep here is what keeps Fajr, and the next day, intact."
-    : "This hour is welcome. A visit here leaves his sleep, and Fajr, whole.";
+    ? "After Maghrib the night is closed. No late-night noise, and no overnight stays."
+    : "This hour is open. Visits and family meetups belong between Fajr and Maghrib.";
 
   if (pos >= 0.16 && pos < 0.26) {
-    line = "Fajr itself is for prayer. The open door for a visit begins once the prayer is kept.";
+    line = "Fajr is for prayer. The door for a visit opens once it is kept.";
   } else if (pos >= 0.68 && pos <= 0.8) {
-    line = "Maghrib is the threshold. After it, he is asking for the night back — for sleep, not for company.";
+    line = "Maghrib closes the day. After it, he needs complete quiet so sleep and the next Fajr hold.";
   }
 
   return { name, night, line };
@@ -148,8 +131,8 @@ const KEYWORD_ORDER = ["parents", "hours", "room", "hard", "long", "trust"] as c
 
 const KEYWORDS: Record<(typeof KEYWORD_ORDER)[number], string[]> = {
   parents: ["parent", "mother", "father", "amma", "abbu", "settle"],
-  hours: ["fajr", "maghrib", "night", "sleep", "visit", "late", "guest", "meetup"],
-  room: ["room", "bedroom", "quiet", "roof", "noise", "study"],
+  hours: ["fajr", "maghrib", "night", "sleep", "visit", "late", "guest", "meetup", "overnight", "isha"],
+  room: ["room", "bedroom", "quiet", "roof", "noise", "study", "spare", "hackathon"],
   hard: ["hard", "difficult", "too much", "cannot", "can't", "inconvenience", "unfair"],
   long: ["forever", "how long", "permanent", "always", "ending", "when does"],
   trust: ["trust", "believe", "sincere", "manipulat", "honest", "why should"],

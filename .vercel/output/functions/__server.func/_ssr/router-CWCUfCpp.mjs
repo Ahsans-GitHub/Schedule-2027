@@ -2,7 +2,7 @@ import { r as __toESM } from "../_runtime.mjs";
 import { a as createRouter, c as createFileRoute, d as require_jsx_runtime, f as require_react, l as createRootRoute, n as Scripts, o as Outlet, r as HeadContent, s as lazyRouteComponent, u as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-wvzThISg.js
+// node_modules/.nitro/vite/services/ssr/assets/router-CWCUfCpp.js
 var import_jsx_runtime = require_jsx_runtime();
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var FALLBACK_MESSAGE = "An unexpected error occurred. Try reloading the page.";
@@ -330,7 +330,7 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-T_VCgyfA.css";
+var styles_default = "/assets/styles-CD35dQoP.css";
 var APP_NAME = "Amanah";
 var Route$1 = createRootRoute({
 	head: () => ({
@@ -343,7 +343,7 @@ var Route$1 = createRootRoute({
 			{ title: `${APP_NAME} — a letter for 2027` },
 			{
 				name: "description",
-				content: "A private letter to my sisters. Discipline, focus, and consistency — held in trust for 2027."
+				content: "2027 Plan for Myself. Discipline, focus, and consistency."
 			},
 			{
 				name: "theme-color",
@@ -396,7 +396,7 @@ var Route$1 = createRootRoute({
 		})]
 	})
 });
-var $$splitComponentImporter = () => import("./routes-CiuC0soQ.mjs");
+var $$splitComponentImporter = () => import("./routes-B0XbLl41.mjs");
 var rootRouteChildren = { IndexRoute: createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter, "component") }).update({
 	id: "/",
 	path: "/",

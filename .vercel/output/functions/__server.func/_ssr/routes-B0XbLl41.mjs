@@ -3,8 +3,8 @@ import { d as require_jsx_runtime, f as require_react } from "../_libs/@tanstack
 import { t as clsx } from "../_libs/clsx.mjs";
 import { a as Download, c as ArrowLeft, i as Moon, o as BookOpen, r as Sun, s as ArrowRight, t as X } from "../_libs/lucide-react.mjs";
 import { n as TSS_SERVER_FUNCTION, r as getServerFnById, t as createServerFn } from "./ssr.mjs";
-import { a as LETTER_PARAS, c as RESPONSES, i as CLOSING, n as CHAIN, r as CHAPTERS, s as P, t as CANNED, u as hourReading } from "./letter-DmQzAn5N.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-CiuC0soQ.js
+import { a as LETTER_PARAS, c as RESPONSES, i as CLOSING, n as CHAIN, r as CHAPTERS, s as P, t as CANNED, u as hourReading } from "./letter-BuodhwJg.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/routes-B0XbLl41.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var createSsrRpc = (functionId) => {
@@ -54,6 +54,17 @@ function NightPattern() {
 			height: "100%",
 			fill: `url(#${id})`
 		})]
+	});
+}
+function CoachMark() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+		className: "pointer-events-none absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2",
+		"aria-hidden": "true",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "coach-hold" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "coach-ring" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "coach-ring-b" })
+		]
 	});
 }
 function Rule({ className, light = false }) {
@@ -124,13 +135,13 @@ function Intention() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "mt-2 font-display text-4xl leading-tight text-balance",
-			children: "I have already begun"
+			children: "This year does not slip"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mt-4 text-base leading-relaxed text-mute",
-			children: "This is not a plan he is about to start. He is writing to you from inside it, and asking you to help him keep it."
+			children: "He is locking the schedule now. Past years already slipped, and he is asking you to help him keep this one."
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Words, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.dear }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.begin })] })
+		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Words, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.dear }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.update })] })
 	] });
 }
 function Quiet() {
@@ -141,17 +152,18 @@ function Quiet() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "mt-2 font-display text-4xl leading-tight text-balance",
-			children: "The only quiet room"
+			children: "The spare room"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mt-4 text-base leading-relaxed text-mute",
-			children: "He is not asking for a new house. He is asking for the one place in this one that is quiet enough to work."
+			children: "Two bedrooms. He has already tried the other spots. The spare room is the only quiet that can hold studies, hackathons, and the work of this phase."
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Words, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.process }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.space })] })
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Words, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.room }) })
 	] });
 }
 function Hours() {
 	const [pos, setPos] = (0, import_react.useState)(.48);
+	const [guide, setGuide] = (0, import_react.useState)(true);
 	const trackRef = (0, import_react.useRef)(null);
 	const reading = hourReading(pos);
 	function setFromClientX(clientX) {
@@ -163,6 +175,7 @@ function Hours() {
 	function onPointerDown(event) {
 		event.currentTarget.setPointerCapture(event.pointerId);
 		setFromClientX(event.clientX);
+		setGuide(false);
 	}
 	function nudge(delta) {
 		setPos((value) => Math.min(1, Math.max(0, value + delta)));
@@ -174,11 +187,11 @@ function Hours() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "mt-2 font-display text-4xl leading-tight text-balance",
-			children: "Between Fajr and Maghrib"
+			children: "Quiet after Maghrib"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mt-4 text-base leading-relaxed text-mute",
-			children: "Drag across the day. The open hours are the ones he can share without losing the next morning."
+			children: "Drag across the day. After Maghrib the night stays closed — no late noise, and no overnight stays."
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "relative mt-6 touch-none py-3",
@@ -207,7 +220,7 @@ function Hours() {
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				ref: trackRef,
 				className: "day-track relative mx-6 h-3 rounded-full",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					role: "slider",
 					tabIndex: 0,
 					"aria-valuemin": 0,
@@ -229,13 +242,13 @@ function Hours() {
 							nudge(-.03);
 						}
 					},
-					children: reading.night ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, {
+					children: [reading.night ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, {
 						className: "size-5",
 						"aria-hidden": "true"
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, {
 						className: "size-5",
 						"aria-hidden": "true"
-					})
+					}), guide ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoachMark, {}) : null]
 				})
 			})]
 		}),
@@ -247,7 +260,7 @@ function Hours() {
 			className: "mt-2 font-display text-2xl leading-snug text-balance text-ink",
 			children: reading.line
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Words, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.fajr }) })
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Words, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.hours }) })
 	] });
 }
 function Parents() {
@@ -258,13 +271,13 @@ function Parents() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "mt-2 font-display text-4xl leading-tight text-balance",
-			children: "For them, and the hereafter"
+			children: "A make-or-break year"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mt-4 text-base leading-relaxed text-mute",
-			children: "The quiet is not for comfort. He is trying to become someone who can settle your parents, and he is asking for the years that make that possible."
+			children: "The AI window, and the chance to stand up for your parents, both sit inside these years. He does not know how large the result will be. He knows he has to give it his best."
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Words, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.encourage }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.bless })] })
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Words, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.era }) })
 	] });
 }
 var LINKS = [
@@ -291,6 +304,7 @@ var LINKS = [
 ];
 function Chain() {
 	const [broken, setBroken] = (0, import_react.useState)(false);
+	const [guide, setGuide] = (0, import_react.useState)(true);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "kicker text-mute",
@@ -302,7 +316,7 @@ function Chain() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mt-4 text-base leading-relaxed text-mute",
-			children: "One missed morning does not stay in the morning. This is the chain he is trying not to break."
+			children: "Getting the focus back takes weeks of grinding. One missed Fajr does not stay in the morning."
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
 			className: "mt-8 space-y-0",
@@ -348,12 +362,15 @@ function Chain() {
 					className: "mt-5 font-display text-2xl leading-snug text-ink",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: CHAIN[3] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: CHAIN[4] })]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					"aria-pressed": broken,
-					onClick: () => setBroken((value) => !value),
-					className: "mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-cream transition-transform duration-150 ease-out active:scale-[0.96]",
-					children: broken ? "Restore the chain" : "See one missed Fajr"
+					onClick: () => {
+						setGuide(false);
+						setBroken((value) => !value);
+					},
+					className: "relative mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-cream transition-transform duration-150 ease-out active:scale-[0.96]",
+					children: [broken ? "Restore the chain" : "See one missed Fajr", guide ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoachMark, {}) : null]
 				})
 			]
 		})
@@ -375,19 +392,19 @@ function Trust({ response, note, stampedAt, onRespond, onNote }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "kicker text-mute",
-			children: "Between you"
+			children: "Your answer"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 			className: "mt-2 font-display text-4xl leading-tight text-balance",
-			children: "Held in trust"
+			children: "Step up with him"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mt-4 text-base leading-relaxed text-mute",
-			children: "Nothing you choose here is sent. It stays on this device, as a mark of what you decided — or as a note only you can see."
+			children: "He is not trying to hurt your future. He is trying to build his, and to take responsibility for your parents. A mark here stays on this device. Nothing is sent."
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Words, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.between }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.ease }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.support }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.bless }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Para, { children: P.issues })
 		] }),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -633,10 +650,6 @@ function LetterDocument() {
 				className: "mt-3 font-display text-4xl leading-none text-balance",
 				children: "2027 Plan for Myself"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-3 font-display text-xl italic text-mute",
-				children: "A private letter to my sisters"
-			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rule, { className: "my-6" }),
 			LETTER_PARAS.map((text, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: index === 0 ? "font-display text-3xl leading-tight" : "mt-4 font-display text-xl leading-relaxed text-pretty",
@@ -650,10 +663,6 @@ function LetterDocument() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-center font-display text-lg italic",
 				children: CLOSING
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-8 text-center font-sans text-xs text-mute",
-				children: "Private — for my sisters. 2027."
 			})
 		]
 	});
@@ -744,12 +753,8 @@ function Cover({ leaving, onCommit, onDone }) {
 						light: true,
 						className: "mb-8 w-48"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "kicker text-gold-soft",
-						children: "A private letter"
-					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-						className: "mt-4 font-display text-6xl leading-none font-medium text-cream",
+						className: "font-display text-6xl leading-none font-medium text-cream",
 						children: [
 							"2027",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -777,20 +782,16 @@ function Cover({ leaving, onCommit, onDone }) {
 							}),
 							" Consistency"
 						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-3 max-w-xs text-sm leading-relaxed text-mist",
-						children: "For my sisters, and no one else. Open it when you have a quiet minute."
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative z-10 flex flex-col items-center px-6 pb-16 safe-bottom",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					role: "button",
 					tabIndex: 0,
 					"aria-label": "Open the letter. Drag the seal upward, or press enter.",
-					className: "touch-none rounded-full",
+					className: "relative touch-none rounded-full",
 					onPointerDown,
 					onKeyDown: (event) => {
 						if (event.key === "Enter" || event.key === " ") {
@@ -798,14 +799,14 @@ function Cover({ leaving, onCommit, onDone }) {
 							onCommit();
 						}
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoachMark, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: clsx(!dragging && "transition-transform duration-500 ease-out"),
 						style: { transform: `translateY(${dy}px)` },
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GoldSeal, {
 							label: "2027",
 							className: "size-28"
 						})
-					})
+					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-4 text-sm text-mist",
 					children: "Drag the seal up. A tap opens it too."
@@ -818,6 +819,7 @@ function Reader({ index, paused, store, onIndex, onRespond, onNote, onOpenLetter
 	const [dx, setDx] = (0, import_react.useState)(0);
 	const [dragging, setDragging] = (0, import_react.useState)(false);
 	const [hint, setHint] = (0, import_react.useState)(true);
+	const [coachBook, setCoachBook] = (0, import_react.useState)(false);
 	const dxRef = (0, import_react.useRef)(0);
 	const last = CHAPTERS.length - 1;
 	const go = (0, import_react.useCallback)((next) => {
@@ -828,6 +830,13 @@ function Reader({ index, paused, store, onIndex, onRespond, onNote, onOpenLetter
 		if (clamped !== 0) setHint(false);
 		onIndex(clamped);
 	}, [last, onIndex]);
+	(0, import_react.useEffect)(() => {
+		try {
+			if (localStorage.getItem("amanah-coach-book") !== "1") setCoachBook(true);
+		} catch {
+			setCoachBook(true);
+		}
+	}, []);
 	(0, import_react.useEffect)(() => {
 		if (paused) return;
 		function onKey(event) {
@@ -933,12 +942,18 @@ function Reader({ index, paused, store, onIndex, onRespond, onNote, onOpenLetter
 									CHAPTERS.length
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"aria-label": "Read the full letter",
-								onClick: onOpenLetter,
-								className: "flex size-11 items-center justify-center rounded-full text-cream",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-5" })
+								onClick: () => {
+									try {
+										localStorage.setItem("amanah-coach-book", "1");
+									} catch {}
+									setCoachBook(false);
+									onOpenLetter();
+								},
+								className: "relative flex size-11 items-center justify-center rounded-full text-cream",
+								children: [coachBook ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoachMark, {}) : null, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-5" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",

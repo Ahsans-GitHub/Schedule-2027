@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { ArrowLeft, ArrowRight, BookOpen, Download, X } from "lucide-react";
 import { ChapterView } from "@/components/letter/chapters";
 import { LetterDocument } from "@/components/letter/document";
-import { GoldSeal, NightPattern, Rule } from "@/components/letter/marks";
+import { CoachMark, GoldSeal, NightPattern, Rule } from "@/components/letter/marks";
 import { CHAPTERS, type ResponseId } from "@/lib/letter";
 
 const STORAGE_KEY = "amanah-letter-v1";
@@ -116,8 +116,7 @@ function Cover({
       <div className="horizon pointer-events-none absolute inset-x-0 bottom-0 h-40" aria-hidden="true" />
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-8 text-center">
         <Rule light className="mb-8 w-48" />
-        <p className="kicker text-gold-soft">A private letter</p>
-        <h1 className="mt-4 font-display text-6xl leading-none font-medium text-cream">
+        <h1 className="font-display text-6xl leading-none font-medium text-cream">
           2027
           <span className="mt-2 block text-5xl">Plan for</span>
           <span className="mt-2 block text-5xl text-gold-soft italic">Myself</span>
@@ -125,16 +124,13 @@ function Cover({
         <p className="mt-6 font-display text-lg text-cream">
           Discipline <span className="text-gold">·</span> Focus <span className="text-gold">·</span> Consistency
         </p>
-        <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">
-          For my sisters, and no one else. Open it when you have a quiet minute.
-        </p>
       </div>
       <div className="relative z-10 flex flex-col items-center px-6 pb-16 safe-bottom">
         <div
           role="button"
           tabIndex={0}
           aria-label="Open the letter. Drag the seal upward, or press enter."
-          className="touch-none rounded-full"
+          className="relative touch-none rounded-full"
           onPointerDown={onPointerDown}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
@@ -143,6 +139,7 @@ function Cover({
             }
           }}
         >
+          <CoachMark />
           <div className={clsx(!dragging && "transition-transform duration-500 ease-out")} style={{ transform: `translateY(${dy}px)` }}>
             <GoldSeal label="2027" className="size-28" />
           </div>
@@ -173,6 +170,7 @@ function Reader({
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [hint, setHint] = useState(true);
+  const [coachBook, setCoachBook] = useState(false);
   const dxRef = useRef(0);
   const last = CHAPTERS.length - 1;
 
@@ -187,6 +185,14 @@ function Reader({
     },
     [last, onIndex],
   );
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("amanah-coach-book") !== "1") setCoachBook(true);
+    } catch {
+      setCoachBook(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -277,9 +283,18 @@ function Reader({
           <button
             type="button"
             aria-label="Read the full letter"
-            onClick={onOpenLetter}
-            className="flex size-11 items-center justify-center rounded-full text-cream"
+            onClick={() => {
+              try {
+                localStorage.setItem("amanah-coach-book", "1");
+              } catch {
+                /* ignore */
+              }
+              setCoachBook(false);
+              onOpenLetter();
+            }}
+            className="relative flex size-11 items-center justify-center rounded-full text-cream"
           >
+            {coachBook ? <CoachMark /> : null}
             <BookOpen className="size-5" />
           </button>
           <button

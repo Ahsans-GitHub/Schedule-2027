@@ -11,7 +11,7 @@ import {
   type ChapterId,
   type ResponseId,
 } from "@/lib/letter";
-import { GoldSeal, Rule } from "@/components/letter/marks";
+import { GoldSeal, Rule, CoachMark } from "@/components/letter/marks";
 
 function Words({ children }: { children: React.ReactNode }) {
   return (
@@ -32,14 +32,14 @@ function Intention() {
   return (
     <>
       <p className="kicker text-mute">The year</p>
-      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">I have already begun</h2>
+      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">This year does not slip</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        This is not a plan he is about to start. He is writing to you from inside it, and asking you
-        to help him keep it.
+        He is locking the schedule now. Past years already slipped, and he is asking you to help him
+        keep this one.
       </p>
       <Words>
         <Para>{P.dear}</Para>
-        <Para>{P.begin}</Para>
+        <Para>{P.update}</Para>
       </Words>
     </>
   );
@@ -49,14 +49,13 @@ function Quiet() {
   return (
     <>
       <p className="kicker text-mute">The room</p>
-      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">The only quiet room</h2>
+      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">The spare room</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        He is not asking for a new house. He is asking for the one place in this one that is quiet
-        enough to work.
+        Two bedrooms. He has already tried the other spots. The spare room is the only quiet that can
+        hold studies, hackathons, and the work of this phase.
       </p>
       <Words>
-        <Para>{P.process}</Para>
-        <Para>{P.space}</Para>
+        <Para>{P.room}</Para>
       </Words>
     </>
   );
@@ -64,6 +63,7 @@ function Quiet() {
 
 function Hours() {
   const [pos, setPos] = useState(0.48);
+  const [guide, setGuide] = useState(true);
   const trackRef = useRef<HTMLDivElement>(null);
   const reading = hourReading(pos);
 
@@ -77,6 +77,7 @@ function Hours() {
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     event.currentTarget.setPointerCapture(event.pointerId);
     setFromClientX(event.clientX);
+    setGuide(false);
   }
 
   function nudge(delta: number) {
@@ -86,9 +87,10 @@ function Hours() {
   return (
     <>
       <p className="kicker text-mute">The hours</p>
-      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">Between Fajr and Maghrib</h2>
+      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">Quiet after Maghrib</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        Drag across the day. The open hours are the ones he can share without losing the next morning.
+        Drag across the day. After Maghrib the night stays closed — no late noise, and no overnight
+        stays.
       </p>
       <div className="relative mt-6 touch-none py-3" data-noswipe onPointerDown={onPointerDown} onPointerMove={(event) => {
           if (event.currentTarget.hasPointerCapture(event.pointerId)) setFromClientX(event.clientX);
@@ -129,13 +131,14 @@ function Hours() {
             }}
           >
             {reading.night ? <Moon className="size-5" aria-hidden="true" /> : <Sun className="size-5" aria-hidden="true" />}
+            {guide ? <CoachMark /> : null}
           </div>
         </div>
       </div>
         <p className="mt-6 font-sans text-sm font-medium text-ink">{reading.name}</p>
         <p className="mt-2 font-display text-2xl leading-snug text-balance text-ink">{reading.line}</p>
       <Words>
-        <Para>{P.fajr}</Para>
+        <Para>{P.hours}</Para>
       </Words>
     </>
   );
@@ -145,14 +148,13 @@ function Parents() {
   return (
     <>
       <p className="kicker text-mute">The reason</p>
-      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">For them, and the hereafter</h2>
+      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">A make-or-break year</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        The quiet is not for comfort. He is trying to become someone who can settle your parents, and
-        he is asking for the years that make that possible.
+        The AI window, and the chance to stand up for your parents, both sit inside these years. He
+        does not know how large the result will be. He knows he has to give it his best.
       </p>
       <Words>
-        <Para>{P.encourage}</Para>
-        <Para>{P.bless}</Para>
+        <Para>{P.era}</Para>
       </Words>
     </>
   );
@@ -167,13 +169,14 @@ const LINKS = [
 
 function Chain() {
   const [broken, setBroken] = useState(false);
+  const [guide, setGuide] = useState(true);
 
   return (
     <>
       <p className="kicker text-mute">The cost</p>
       <h2 className="mt-2 font-display text-4xl leading-tight text-balance">How a life is built</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        One missed morning does not stay in the morning. This is the chain he is trying not to break.
+        Getting the focus back takes weeks of grinding. One missed Fajr does not stay in the morning.
       </p>
       <ol className="mt-8 space-y-0">
         {LINKS.map((link, index) => {
@@ -210,10 +213,14 @@ function Chain() {
         <button
           type="button"
           aria-pressed={broken}
-          onClick={() => setBroken((value) => !value)}
-          className="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-cream transition-transform duration-150 ease-out active:scale-[0.96]"
+          onClick={() => {
+            setGuide(false);
+            setBroken((value) => !value);
+          }}
+          className="relative mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-cream transition-transform duration-150 ease-out active:scale-[0.96]"
         >
           {broken ? "Restore the chain" : "See one missed Fajr"}
+          {guide ? <CoachMark /> : null}
         </button>
       </div>
     </>
@@ -245,15 +252,15 @@ function Trust({
 
   return (
     <>
-      <p className="kicker text-mute">Between you</p>
-      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">Held in trust</h2>
+      <p className="kicker text-mute">Your answer</p>
+      <h2 className="mt-2 font-display text-4xl leading-tight text-balance">Step up with him</h2>
       <p className="mt-4 text-base leading-relaxed text-mute">
-        Nothing you choose here is sent. It stays on this device, as a mark of what you decided — or
-        as a note only you can see.
+        He is not trying to hurt your future. He is trying to build his, and to take responsibility
+        for your parents. A mark here stays on this device. Nothing is sent.
       </p>
       <Words>
-        <Para>{P.between}</Para>
-        <Para>{P.ease}</Para>
+        <Para>{P.support}</Para>
+        <Para>{P.bless}</Para>
         <Para>{P.issues}</Para>
       </Words>
       <div className="mt-8" data-noswipe>

@@ -29,6 +29,19 @@ export function NightPattern() {
   );
 }
 
+export function CoachMark() {
+  return (
+    <span
+      className="pointer-events-none absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2"
+      aria-hidden="true"
+    >
+      <span className="coach-hold" />
+      <span className="coach-ring" />
+      <span className="coach-ring-b" />
+    </span>
+  );
+}
+
 export function Rule({ className, light = false }: { className?: string; light?: boolean }) {
   return (
     <div className={clsx("flex items-center gap-3", light ? "text-gold-soft" : "text-gold", className)} aria-hidden="true">

@@ -483,7 +483,7 @@ function getSerializedResponseState() {
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-DfERUPzZ.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-B05unlE0.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -504,7 +504,7 @@ async function getStartManifest(matchedRoutes) {
 }
 var manifest = { "1e976b92089b7a86a36199dca97900e51935e8b183e8cfa1f1ebe69f41711eb6": {
 	functionName: "askLetter_createServerFn_handler",
-	importer: () => import("./ask-letter-XjyPZPtw.mjs")
+	importer: () => import("./ask-letter-qlPdycBi.mjs")
 } };
 async function getServerFnById(id, access) {
 	const serverFnInfo = manifest[id];
@@ -1990,7 +1990,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-wvzThISg.mjs"),
+		import("./router-CWCUfCpp.mjs"),
 		import("./start-COmmreO7.mjs"),
 		import("./empty-plugin-adapters-CeyhLWeJ.mjs")
 	]);
